@@ -2,7 +2,7 @@ Please see the [examples folder](https://github.com/robertbrandso/terraform-azur
 
 Below is also a couple of Terraform configuration examples.
 
-# Example with minimum Terraform configuration<
+# Example with minimum Terraform configuration
 
 ```hcl
 provider "azurerm" {
