@@ -2,7 +2,10 @@ APIM APIOps allows you to publish and manage your APIs through Azure API Managem
 
 The API developers don't have to have any knowledge about Terraform, since all the configuration are done through JSON files.
 
-The diagram below illustrates the flow of APIM APIOps. If you don't have your own way of running Terraform, you can check out the paragraph about [pipelines](04-Pipeline) to get a template for Azure Pipelines.
+Check out [What can be managed by APIM APIOps?](02-What-can-be-managed-by-APIM-APIOps%3F) for detailed information about the configuration files.
+
+# Architecture
+The diagram below illustrates the flow of APIM APIOps. If you don't have your own way of running Terraform, you can check out the article about [pipelines](04-Pipeline) to get a template for Azure Pipelines.
 
 ![APIM APIOps flow](images/apiops-flow.png)
 

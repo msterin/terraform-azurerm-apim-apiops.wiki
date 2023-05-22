@@ -1,8 +1,12 @@
 Please see the [examples folder](https://github.com/robertbrandso/terraform-azurerm-apim-apiops/tree/main/examples) for an example with both Terraform configuration and examples in the artifacts folder.
 
-Below is also a couple of Terraform configuration examples.
+Check out [What can be managed by APIM APIOps?](02-What-can-be-managed-by-APIM-APIOps%3F) for detailed information about configuration files in the artifacts folder.
+
+Below is a couple of Terraform configuration examples on how to call the module, but without the artifacts configuration files.
 
 # Example with minimum Terraform configuration
+
+In the following example the APIM configuration files needs to be stored in a folder called `artifacts` relative to the root module since this is the default path.
 
 ```hcl
 provider "azurerm" {
@@ -20,6 +24,10 @@ module "apiops" {
 
 # Example with all Terraform configuration
 
+In this example we provide a custom path to our artifacts folder, we're allowing to have APIs without a given path and have a reference to an Application Insights resource.
+
+Reference to Application Insights is only needed if diagnstic logs are configured in any of your API.
+
 ```hcl
 provider "azurerm" {
   features {}
@@ -29,7 +37,7 @@ module "apiops" {
   source = ".."
 
   # Basics
-  artifacts_path         = "artifacts"
+  artifacts_path         = "my-custom-folder-path/apim-artifacts"
   allow_api_without_path = true
 
   # API Management

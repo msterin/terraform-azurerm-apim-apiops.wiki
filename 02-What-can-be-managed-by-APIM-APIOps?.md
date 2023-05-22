@@ -1,15 +1,17 @@
-Please refer to the subsections below for guidance, additional information, and possibilities. Each category represents areas in APIM that can be configured and is represented by its own subsection.
+Please refer to the subsections below for guidance, additional information, and possibilities. Each category represents areas in Azure API Management (APIM) that can be configured and is represented by its own subsection.
 
 Each subsection starts with a table that shows the folder where the configuration is done, the required and optional files, along with a corresponding description.
 
 Under each table in each section, there is a detailed description of functionality and examples with minimum configuration. Where applicable, there are also examples of configurations with all available options.
 
+Please see the [article about the artifacts folder](01-Artifacts-folder) for information about the folder where the configuration files should be stored.
+
 # APIs
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
-| APIs | `artifacts/apis/<API name>` | `apiInformation.json` | Required | Metadata about the API, such as display name, description, path, version set, etc. |
-| APIs | `artifacts/apis/<API name>` | `specification.json` / `specification.yaml` | Required | [OpenAPI specification](https://spec.openapis.org/oas/latest.html) in either JSON or YAML format. |
-| APIs | `artifacts/apis/<API name>` | `policy.xml` | Optional | Policy for the API itself. |
+| APIs | `<artifacts folder>/apis/<API name>` | `apiInformation.json` | Required | Metadata about the API, such as display name, description, path, version set, etc. |
+| APIs | `<artifacts folder>/apis/<API name>` | `specification.json` / `specification.yaml` | Required | [OpenAPI specification](https://spec.openapis.org/oas/latest.html) in either JSON or YAML format. |
+| APIs | `<artifacts folder>/apis/<API name>` | `policy.xml` | Optional | Policy for the API itself. |
 
 For each API, a subfolder must be created as shown in the table above, where the name of the subfolder will be the name of the API.
 
@@ -184,7 +186,7 @@ Useful links:
 # API Version Sets
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
-| API Version Sets | `artifacts/apiVersionSets/<api version set name>` | `apiVersionSetInformation.json` | Required | Information about each API Version Set. |
+| API Version Sets | `<artifacts folder>/apiVersionSets/<api version set name>` | `apiVersionSetInformation.json` | Required | Information about each API Version Set. |
 
 For each API Version Set, a subfolder must be created as shown in the table above, where the name of the subfolder will be the name of the API Version Set.
 
@@ -233,7 +235,7 @@ For each API Version Set, a subfolder must be created as shown in the table abov
 # Backends
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
-| Backends | `artifacts/backends/<backend name>` | `backendInformation.json` | Required | Information about each backend. |
+| Backends | `<artifacts folder>/backends/<backend name>` | `backendInformation.json` | Required | Information about each backend. |
 
 For each backend, a subfolder must be created as shown in the table above, where the name of the subfolder will be the name of the backend.
 
@@ -302,7 +304,7 @@ For each backend, a subfolder must be created as shown in the table above, where
 # Certificates
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
-| Certificates | `artifacts/certificates` | `certificatesInformation.json` | Required | Information about the certificates to be added. |
+| Certificates | `<artifacts folder>/certificates` | `certificatesInformation.json` | Required | Information about the certificates to be added. |
 
 All the information should be provided in the file as shown in the table above.
 
@@ -334,7 +336,7 @@ All the information should be provided in the file as shown in the table above.
 # Groups
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
-| Groups   | `artifacts/groups` | `groupsInformation.json` | Required | Information about the groups to be added. |
+| Groups   | `<artifacts folder>/groups` | `groupsInformation.json` | Required | Information about the groups to be added. |
 
 All information should be entered into the file as shown in the table above.
 
@@ -367,7 +369,7 @@ All information should be entered into the file as shown in the table above.
 # Named Values
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
-| Named Values | `artifacts/namedValues/<named value name>` | `namedValueInformation.json` | Required | Information about each Named Value. |
+| Named Values | `<artifacts folder>/namedValues/<named value name>` | `namedValueInformation.json` | Required | Information about each Named Value. |
 
 For each Named Value, a subfolder must be created as shown in the table above, where the name of the subfolder will be the Named Value's name.
 
@@ -427,8 +429,8 @@ For each Named Value, a subfolder must be created as shown in the table above, w
 # Products
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
-| Products | `artifacts/products/<product name>` | `productInformation.json` | Required | Information about each individual Product. |
-| Products | `artifacts/products/<product name>` | `policy.xml`| Optional | Policy for the Product. |
+| Products | `<artifacts folder>/products/<product name>` | `productInformation.json` | Required | Information about each individual Product. |
+| Products | `<artifacts folder>/products/<product name>` | `policy.xml`| Optional | Policy for the Product. |
 
 For each Product, a subfolder must be created as shown in the table above, where the subfolder name will be the name of the Product.
 
@@ -514,7 +516,7 @@ Useful links:
 # Tags
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------ | ----------- |
-| Tags | `artifacts/tags` | `tagsInformation.json` | Required | Information about tags to add. |
+| Tags | `<artifacts folder>/tags` | `tagsInformation.json` | Required | Information about tags to add. |
 
 All information should be entered in the file as shown in the table above.
 
