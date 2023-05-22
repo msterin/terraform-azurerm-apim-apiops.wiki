@@ -539,3 +539,16 @@ All information should be entered in the file as shown in the table above.
 * The `tags` field expects a `map` where the key is the tag name and the value is the display name.
 
 </details>
+
+# Users and Group Memberships
+* **User Accounts**:
+  * If enabled, users can register through the self-service sign-up in the Developer Portal.
+  * Azure AD users who log in are automatically added upon their first login.
+* **Group Memberships**:
+  * Membership in local groups is managed outside of APIM APIOps.
+  * Membership in Azure AD groups is managed in Azure AD.
+
+# Other areas
+Other areas in Azure API Management, such as workspaces and authorizations, are not yet supported in the module. Please open an issue or contribute through a pull request if needed.
+
+If you any questions, feel free to ask through issues in GitHub.

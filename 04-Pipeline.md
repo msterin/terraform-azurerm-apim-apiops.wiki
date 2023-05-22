@@ -1,0 +1,3 @@
+If you use Azure DevOps and Azure Pipelines, you'll find a template for a YAML pipeline you can use here: [tools/azure-pipelines/azure-pipelines-terraform.yaml](https://github.com/robertbrandso/terraform-azurerm-apim-apiops/tree/main/tools/azure-pipelines/azure-pipelines-terraform.yaml)
+
+The pipeline uses the Azure DevOps extension called [Azure Pipelines Terraform Tasks](https://marketplace.visualstudio.com/items?itemName=charleszipp.azure-pipelines-tasks-terraform).
