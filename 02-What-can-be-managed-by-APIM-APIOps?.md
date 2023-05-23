@@ -474,8 +474,8 @@ For each Product, a subfolder must be created as shown in the table above, where
       "Local-Group-on-APIM-01"
     ],
     "tags": [
-      "Tag 1",
-      "Tag 2"
+      "tag1",
+      "tag2"
     ]
   }
 }
@@ -528,7 +528,7 @@ All information should be entered in the file as shown in the table above.
 {
   "tags": {
     "tag1": "Tag 1",
-    "tag2": "Tag 2",
+    "tag2": "Tag 2"
   }
 }
 ```
