@@ -14,7 +14,8 @@ provider "azurerm" {
 }
 
 module "apiops" {
-  source = ".."
+  source  = "robertbrandso/apim-apiops/azurerm"
+  version = "1.0.0"
 
   # API Management
   api_management_name                = "apim-example-prod"
@@ -34,7 +35,8 @@ provider "azurerm" {
 }
 
 module "apiops" {
-  source = ".."
+  source  = "robertbrandso/apim-apiops/azurerm"
+  version = "1.0.0"
 
   # Basics
   artifacts_path         = "my-custom-folder-path/apim-artifacts"
