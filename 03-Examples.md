@@ -6,7 +6,7 @@ Below is a couple of Terraform configuration examples on how to call the module,
 
 # Example with minimum Terraform configuration
 
-In the following example the APIM c[onfiguration files needs to be stored in a folder called `artifacts`](01-Artifacts-folder) relative to the root module since this is the default path.
+In the following example the APIM [configuration files needs to be stored in a folder called `artifacts`](01-Artifacts-folder) relative to the root module since this is the default path.
 
 ```hcl
 provider "azurerm" {
