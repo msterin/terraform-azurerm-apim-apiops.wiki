@@ -16,4 +16,4 @@ The inspiration for this project is Microsofts own APIOps tool which is located 
 
 I tried to follow a lot of the same folder structure in the artifacts folder, and configuration needed in the configuration files, but I have also added some functionality.
 
-The main difference between these two projects is that this APIM APIOps based on Terraform is declarative, while the Microsoft APIOps project mostly relies on git commits. Microsofts project have an option to republish everything in the repo, which is kind of declarative, but is in my opinon not as robust and failsafe as Terraform will be.
+The main difference between these two projects is that this APIM APIOps based on Terraform is declarative, while the Microsoft APIOps project mostly relies on git commits.
