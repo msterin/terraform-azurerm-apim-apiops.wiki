@@ -12,7 +12,7 @@ The diagram below illustrates the flow of APIM APIOps. If you don't have your ow
 _Visio: [apiops-flow.vsdx](visio/apiops-flow.vsdx)_
 
 # Inspiration
-The inspiration for this project is Microsofts own APIOps tool which is located at [github.com/Azure/apiops](https://github.com/Azure/apiops/).
+The inspiration for this project is the APIOps tool which is located at [github.com/Azure/apiops](https://github.com/Azure/apiops/). This is an open source project created by people at Microsoft, but the project is not supported by the product team at Microsoft.
 
 I tried to follow a lot of the same folder structure in the artifacts folder, and configuration needed in the configuration files, but I have also added some functionality. I have also used their sketch as a starting point for the sketch above. Their code is not used.
 
