@@ -4,18 +4,14 @@ Check out [What can be managed by APIM APIOps?](02-What-can-be-managed-by-APIM-A
 
 Below is a couple of Terraform configuration examples on how to call the module, but without the artifacts configuration files.
 
-# Example with minimum Terraform configuration
+# Example 1: Minimum module configuration
 
 In the following example the APIM [configuration files needs to be stored in a folder called `artifacts`](01-Artifacts-folder) relative to the root module since this is the default path.
 
 ```hcl
-provider "azurerm" {
-  features {}
-}
-
 module "apiops" {
   source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.0.0"
+  version = "1.1.0"
 
   # API Management
   api_management_name                = "apim-example-prod"
@@ -23,20 +19,16 @@ module "apiops" {
 }
 ```
 
-# Example with all Terraform configuration
+# Example 2: More module configuration
 
-In this example we provide a custom path to our [artifacts folder](01-Artifacts-folder), we're allowing to have APIs without a given path and have a reference to an Application Insights resource.
+In this example, we provide a custom path to our [artifacts folder](01-Artifacts-folder), allowing APIs without a specified path and including a reference to an Application Insights resource.
 
-Reference to Application Insights is only needed if diagnstic logs are configured in any of your API.
+A reference to Application Insights is only necessary if diagnostic logs are configured for any of your APIs.
 
 ```hcl
-provider "azurerm" {
-  features {}
-}
-
 module "apiops" {
   source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.0.0"
+  version = "1.1.0"
 
   # Basics
   artifacts_path         = "my-custom-folder-path/apim-artifacts"
@@ -50,5 +42,27 @@ module "apiops" {
   ## Only needed if diagnostic logs are configured on an API
   application_insights_name                = "appi-apim-example-prod"
   application_insights_resource_group_name = "rg-example-apim-prod"
+}
+```
+
+# Example 3: Custom filenames for specification files
+
+In this example, we configure custom filenames for our API specification files. For instance, we can differentiate specification files between our runtime environments.
+
+This custom filename customization can be applied to all files. Please refer to the [Terraform configuration documentation](05-Terraform-configuration) for details.
+
+
+```hcl
+module "apiops" {
+  source  = "robertbrandso/apim-apiops/azurerm"
+  version = "1.1.0"
+
+  # API Management
+  api_management_name                = "apim-example-prod"
+  api_management_resource_group_name = "rg-example-apim-prod"
+
+  # Custom filenames
+  api_specification_filename_json = "specification-${var.environment}.json"
+  api_specification_filename_yaml = "specification-${var.environment}.yaml"
 }
 ```

@@ -418,7 +418,7 @@ For each Named Value, a subfolder must be created as shown in the table above, w
 </details>
 
 <details>
-<summary>Important information about backendInformation.json</summary>
+<summary>Important information about namedValueInformation.json</summary>
 
 * If the value is a secret, use a reference to a Key Vault.
 * APIM's System Managed Identity must have `Get` access to secrets in Key Vault. No other permissions are required.

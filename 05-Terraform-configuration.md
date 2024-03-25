@@ -78,6 +78,46 @@ Type: `bool`
 
 Default: `false`
 
+## <a name="input_api_information_filename"></a> [api\_information\_filename](#input\_api\_information\_filename)
+
+Description: (Optional) Filename for the API configuration file.
+
+Type: `string`
+
+Default: `"apiInformation.json"`
+
+## <a name="input_api_policy_filename"></a> [api\_policy\_filename](#input\_api\_policy\_filename)
+
+Description: (Optional) Filename for the API policy file.
+
+Type: `string`
+
+Default: `"policy.xml"`
+
+## <a name="input_api_specification_filename_json"></a> [api\_specification\_filename\_json](#input\_api\_specification\_filename\_json)
+
+Description: (Optional) Filename for the API specification JSON file.
+
+Type: `string`
+
+Default: `"specification.json"`
+
+## <a name="input_api_specification_filename_yaml"></a> [api\_specification\_filename\_yaml](#input\_api\_specification\_filename\_yaml)
+
+Description: (Optional) Filename for the API specification YAML file.
+
+Type: `string`
+
+Default: `"specification.yaml"`
+
+## <a name="input_api_version_set_information_filename"></a> [api\_version\_set\_information\_filename](#input\_api\_version\_set\_information\_filename)
+
+Description: (Optional) Filename for the API Version Set configuration file.
+
+Type: `string`
+
+Default: `"apiVersionSetInformation.json"`
+
 ## <a name="input_application_insights_name"></a> [application\_insights\_name](#input\_application\_insights\_name)
 
 Description: (Optional) The name of the Application Insights component used for diagnostic logs.
@@ -101,6 +141,62 @@ Description: (Required) Artifacts folder path. Path should be relative to your r
 Type: `string`
 
 Default: `"artifacts"`
+
+## <a name="input_backend_information_filename"></a> [backend\_information\_filename](#input\_backend\_information\_filename)
+
+Description: (Optional) Filename for the backend configuration file.
+
+Type: `string`
+
+Default: `"backendInformation.json"`
+
+## <a name="input_certificates_information_filename"></a> [certificates\_information\_filename](#input\_certificates\_information\_filename)
+
+Description: (Optional) Filename for the certificates configuration file.
+
+Type: `string`
+
+Default: `"certificatesInformation.json"`
+
+## <a name="input_groups_information_filename"></a> [groups\_information\_filename](#input\_groups\_information\_filename)
+
+Description: (Optional) Filename for the groups configuration file.
+
+Type: `string`
+
+Default: `"groupsInformation.json"`
+
+## <a name="input_named_value_information_filename"></a> [named\_value\_information\_filename](#input\_named\_value\_information\_filename)
+
+Description: (Optional) Filename for the named value configuration file.
+
+Type: `string`
+
+Default: `"namedValueInformation.json"`
+
+## <a name="input_product_information_filename"></a> [product\_information\_filename](#input\_product\_information\_filename)
+
+Description: (Optional) Filename for the product configuration file.
+
+Type: `string`
+
+Default: `"productInformation.json"`
+
+## <a name="input_product_policy_filename"></a> [product\_policy\_filename](#input\_product\_policy\_filename)
+
+Description: (Optional) Filename for the product policy file.
+
+Type: `string`
+
+Default: `"policy.xml"`
+
+## <a name="input_tags_information_filename"></a> [tags\_information\_filename](#input\_tags\_information\_filename)
+
+Description: (Optional) Filename for the tags configuration file.
+
+Type: `string`
+
+Default: `"tagsInformation.json"`
 
 # Outputs
 
