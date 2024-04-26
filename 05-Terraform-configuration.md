@@ -86,6 +86,14 @@ Type: `string`
 
 Default: `"apiInformation.json"`
 
+## <a name="input_api_policy_fallback_to_default_filename"></a> [api\_policy\_fallback\_to\_default\_filename](#input\_api\_policy\_fallback\_to\_default\_filename)
+
+Description: (Optional) Option to fallback to policy.xml if policy file in var.api\_policy\_filename doesn't exist.
+
+Type: `bool`
+
+Default: `false`
+
 ## <a name="input_api_policy_filename"></a> [api\_policy\_filename](#input\_api\_policy\_filename)
 
 Description: (Optional) Filename for the API policy file.
@@ -181,6 +189,14 @@ Description: (Optional) Filename for the product configuration file.
 Type: `string`
 
 Default: `"productInformation.json"`
+
+## <a name="input_product_policy_fallback_to_default_filename"></a> [product\_policy\_fallback\_to\_default\_filename](#input\_product\_policy\_fallback\_to\_default\_filename)
+
+Description: (Optional) Option to fallback to policy.xml if policy file in var.product\_policy\_filename doesn't exist.
+
+Type: `bool`
+
+Default: `false`
 
 ## <a name="input_product_policy_filename"></a> [product\_policy\_filename](#input\_product\_policy\_filename)
 

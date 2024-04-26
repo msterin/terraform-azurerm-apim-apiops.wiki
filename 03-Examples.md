@@ -11,7 +11,7 @@ In the following example the APIM [configuration files needs to be stored in a f
 ```hcl
 module "apiops" {
   source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.1.0"
+  version = "1.2.0"
 
   # API Management
   api_management_name                = "apim-example-prod"
@@ -28,7 +28,7 @@ A reference to Application Insights is only necessary if diagnostic logs are con
 ```hcl
 module "apiops" {
   source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.1.0"
+  version = "1.2.0"
 
   # Basics
   artifacts_path         = "my-custom-folder-path/apim-artifacts"
@@ -55,7 +55,7 @@ This custom filename customization can be applied to all files. Please refer to 
 ```hcl
 module "apiops" {
   source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.1.0"
+  version = "1.2.0"
 
   # API Management
   api_management_name                = "apim-example-prod"
@@ -64,5 +64,30 @@ module "apiops" {
   # Custom filenames
   api_specification_filename_json = "specification-${var.environment}.json"
   api_specification_filename_yaml = "specification-${var.environment}.yaml"
+}
+```
+
+# Example 4: Custom filenames for specification files and policy files, with option to fallback to default policy filename
+
+In this example, we configure custom filenames for our API specification files and API policy files. For instance, we can differentiate specification files between our runtime environments, but in some folders fallback to policy.xml if the custom filename doesn't exist. With this option, we don't need to configure policy files for each environment if the policy should be the same between all environments.
+
+This custom filename customization can be applied to all files.  The option to fallback to default policy filename also exist for the product policy file. Please refer to the [Terraform configuration documentation](05-Terraform-configuration) for details.
+
+
+```hcl
+module "apiops" {
+  source  = "robertbrandso/apim-apiops/azurerm"
+  version = "1.2.0"
+
+  # API Management
+  api_management_name                = "apim-example-prod"
+  api_management_resource_group_name = "rg-example-apim-prod"
+
+  # Custom filenames
+  api_specification_filename_json = "specification-${var.environment}.json"
+  api_specification_filename_yaml = "specification-${var.environment}.yaml"
+  api_policy_filename             = "policy-${var.environment}.xml"
+
+  api_policy_fallback_to_default_filename = true
 }
 ```
