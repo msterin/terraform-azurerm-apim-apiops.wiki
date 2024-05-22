@@ -7,7 +7,7 @@ Refer to [What can be managed by APIM APIOps?](02-What-can-be-managed-by-APIM-AP
 # Flow
 The diagram below illustrates the flow of APIM APIOps. If you don't have your own way of running Terraform, you can check out the article about [pipelines](04-Pipeline) to get a template for Azure Pipelines.
 
-![APIM APIOps flow](images/apiops-flow.drawio.png)
+[![APIM APIOps flow](images/apiops-flow.drawio.png)](images/apiops-flow.drawio.png)
 
 # Inspiration
 The inspiration for this project is the APIOps tool, which is located at [github.com/Azure/apiops](https://github.com/Azure/apiops/). This is an open-source project created by people at Microsoft, but the project is not supported by the product team at Microsoft.
