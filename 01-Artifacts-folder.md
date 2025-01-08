@@ -12,6 +12,14 @@ The artifacts folder should include the following subfolders:
 - `products`
 - `tags`
 
-It also may include `apis/<api-name>/operations` subfolder if you need to create extra API Operations or modify policies on individual operations.
+It also may include the following subfolders:
 
-To simplify the creation of this folder structure, you can utilize the script [create-artifacts-folders.sh](https://github.com/robertbrandso/terraform-azurerm-apim-apiops/tree/main/tools/create-artifacts-folders/create-artifacts-folders.sh). Run this script in your root module path.
+- `apis/<api-name>/operations`
+  - when you need to create extra API Operations or modify policies on individual operations.
+- `gateways`
+  - when you need to configure self hosted gateways.
+- `policyFragments`
+  - when you need to create Policy Fragments definition for policies reuse.
+
+To simplify the creation of this folder structure, you can utilize the script `create-artifacts-folders.sh` located in `terraform-azurerm-apim-apiops/tree/main/tools/create-artifacts-folders/create-artifacts-folders.sh`.
+Run this script in your root module path.

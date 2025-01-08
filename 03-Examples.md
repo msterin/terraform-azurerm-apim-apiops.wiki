@@ -1,4 +1,4 @@
-Please see the [examples folder](https://github.com/robertbrandso/terraform-azurerm-apim-apiops/tree/main/examples) for an example with both Terraform configuration and examples in the artifacts folder.
+Please see the [examples folder](https://github.com/msterin/terraform-azurerm-apim-apiops/tree/main/examples) for an example with both Terraform configuration and examples in the artifacts folder.
 
 Check out [What can be managed by APIM APIOps?](02-What-can-be-managed-by-APIM-APIOps%3F) for detailed information about configuration files in the artifacts folder.
 
@@ -10,8 +10,8 @@ In the following example the APIM [configuration files needs to be stored in a f
 
 ```hcl
 module "apiops" {
-  source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.2.0"
+  source  = "msterin/apim-apiops/azurerm"
+  version = "1.3.4"
 
   # API Management
   api_management_name                = "apim-example-prod"
@@ -27,11 +27,11 @@ A reference to Application Insights is only necessary if diagnostic logs are con
 
 ```hcl
 module "apiops" {
-  source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.2.0"
+  source  = "msterin/apim-apiops/azurerm"
+  version = "1.3.4"
 
   # Basics
-  artifacts_path         = "my-custom-folder-path/apim-artifacts"
+  artifacts_path         = "../apim-config-artifacts"
   allow_api_without_path = true
 
   # API Management
@@ -54,40 +54,39 @@ This custom filename customization can be applied to all files. Please refer to 
 
 ```hcl
 module "apiops" {
-  source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.2.0"
+  source  = "msterin/apim-apiops/azurerm"
+  version = "1.3.4"
 
   # API Management
-  api_management_name                = "apim-example-prod"
-  api_management_resource_group_name = "rg-example-apim-prod"
+  api_management_name                = "apim-example-${var.environment}"
+  api_management_resource_group_name = "rg-example-apim-${var.environment}"
 
   # Custom filenames
-  api_specification_filename_json = "specification-${var.environment}.json"
-  api_specification_filename_yaml = "specification-${var.environment}.yaml"
+  api_specification_filename = "specification-${var.environment}.yaml"
 }
 ```
 
-# Example 4: Custom filenames for specification files and policy files, with option to fallback to default policy filename
+# Example 4: Custom filenames for specification files and policy files
 
-In this example, we configure custom filenames for our API specification files and API policy files. For instance, we can differentiate specification files between our runtime environments, but in some folders fallback to policy.xml if the custom filename doesn't exist. With this option, we don't need to configure policy files for each environment if the policy should be the same between all environments.
+In this example, we configure custom filenames for our API specification files and API policy files. For instance, we can differentiate specification files between our runtime environments. For environments where the policy is the same, we will use symlinks so each environment has a specific custom name for policies.
 
-This custom filename customization can be applied to all files.  The option to fallback to default policy filename also exist for the product policy file. Please refer to the [Terraform configuration documentation](05-Terraform-configuration) for details.
-
+We also pass template variables so ${environment} in all files will be expanded into the current environment as configured in `var.environment`
 
 ```hcl
 module "apiops" {
-  source  = "robertbrandso/apim-apiops/azurerm"
-  version = "1.2.0"
+  source  = "msterin/apim-apiops/azurerm"
+  version = "1.3.4"
 
   # API Management
-  api_management_name                = "apim-example-prod"
-  api_management_resource_group_name = "rg-example-apim-prod"
+  api_management_name                = "apim-example-${var.environment}"
+  api_management_resource_group_name = "rg-example-apim-${var.environment}"
 
-  # Custom filenames
-  api_specification_filename_json = "specification-${var.environment}.json"
-  api_specification_filename_yaml = "specification-${var.environment}.yaml"
+  # Custom filename
+  api_specification_filename = "specification-${var.environment}.json"
   api_policy_filename             = "policy-${var.environment}.xml"
 
-  api_policy_fallback_to_default_filename = true
+  template_variables = {
+    environment = var.environment
+  }
 }
 ```

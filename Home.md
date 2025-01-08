@@ -1,8 +1,11 @@
-APIM APIOps enables you to publish and manage your APIs via Azure API Management (APIM) using a GitOps approach. This involves conducting all publishing and configuration of the APIs via a git repository. Such operations are facilitated through configuration in JSON files, alongside the OpenAPI specification available in either JSON or YAML format.
+APIM APIOps enables you to publish and manage your APIs via Azure API Management (APIM) using a GitOps approach.
+This involves conducting all publishing and configuration of the APIs via a git repository. Such operations are facilitated through configuration in JSON files, alongside the OpenAPI specification available in either JSON or YAML format.
 
 API developers are not required to possess any knowledge about Terraform, as all configurations are executed through JSON files.
 
 Refer to [What can be managed by APIM APIOps?](02-What-can-be-managed-by-APIM-APIOps%3F) for detailed information about the configuration files.
+
+This repo (Terraform code and documentation) is based on @robertbrandso work (https://github.com/robertbrandso/terraform-azurerm-apim-apiops) which is extended with additional resources support (Gateways, API Operations, Policy fragments), support for templates, and more.
 
 # Flow
 The diagram below illustrates the flow of APIM APIOps. If you don't have your own way of running Terraform, you can check out the article about [pipelines](04-Pipeline) to get a template for Azure Pipelines.

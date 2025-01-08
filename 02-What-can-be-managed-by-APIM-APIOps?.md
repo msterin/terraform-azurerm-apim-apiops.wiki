@@ -1,12 +1,12 @@
 Please refer to the subsections below for guidance, additional information, and possibilities. Each category represents areas in Azure API Management (APIM) that can be configured and is represented by its own subsection.
 
-Each subsection starts with a table that shows the folder where the configuration is done, the required and optional files, along with a corresponding description.
-
-Under each table in each section, there is a detailed description of functionality and examples with minimum configuration. Where applicable, there are also examples of configurations with all available options.
-
-Please see the [article about the artifacts folder](01-Artifacts-folder) for information about the folder where the configuration files should be stored.
+* Each subsection starts with a table that shows the folder where the configuration is done, the required and optional files, along with a corresponding description.
+* Under each table in each section, there is a detailed description of functionality and examples with minimum configuration. Where applicable, there are also examples of configurations with all available options.
+* Please see the [article about the artifacts folder](01-Artifacts-folder) for information about the folder where the configuration files should be stored.
+* All `.json`, `.yaml` and `.xml` files are processed as terraform templates, so `${...}` expressions are interpolated. See [string templates doc](https://developer.hashicorp.com/terraform/language/expressions/strings) for details.  The list of variables is passed to the module via `var.template_variables`
 
 # APIs
+
 | Category | Path | File | Required / Optional | Description |
 | -------- | ---- | ---- | ------------------- | ----------- |
 | APIs | `<artifacts folder>/apis/<API name>` | `apiInformation.json` | Required | Metadata about the API, such as display name, description, path, version set, etc. |
@@ -33,6 +33,7 @@ Although it is possible, the module isn't developed to support GraphQL, SOAP or 
   }
 }
 ```
+
 </details>
 
 <details>
@@ -123,7 +124,6 @@ Although it is possible, the module isn't developed to support GraphQL, SOAP or 
 
 </details>
 
-
 <details>
 <summary>Default values</summary>
 
@@ -134,12 +134,13 @@ The table below shows default values for properties that are not set. If a prope
 | `apiRevision` | `1` |
 | `subscriptionRequired` | `true` |
 | `protocols` | `["https"]` |
+
 </details>
 
 <details>
 <summary>Default values for diagnosticLogs</summary>
 
-The table below shows default values for properties that aren't explicity set under `diagnosticLogs`. If a property isn't listed in the table below, the default value is `null`.
+The table below shows default values for properties that aren't explicitly set under `diagnosticLogs`. If a property isn't listed in the table below, the default value is `null`.
 
 | Property | Default value |
 | -------- | ------------- |
@@ -219,7 +220,6 @@ If the operation does not exist yet, it will be created based on metatata in `op
 ```
 
 </details>
-
 
 <details>
 <summary>Default values</summary>
@@ -382,6 +382,110 @@ For each backend, a subfolder must be created as shown in the table above, where
 
 </details>
 
+# Gateways
+
+| Category | Path | File | Required / Optional | Description |
+| -------- | ---- | ---- | ------------------- | ----------- |
+| Products | `<artifacts folder>/gateways/<gateway name>` | `gatewayInformation.json` | Required | Information about each individual self-managed Gateway. |
+
+For each Gateway, a subfolder must be created as shown in the table above, where the subfolder name will be the name of the Gateway.
+
+## `gatewayInformation.json`
+
+<details>
+<summary>Example with minimum configuration</summary>
+
+```json
+{
+    "properties": {
+        "location" : {
+            "name": "laptop"
+        },
+        "apis": [ "datalab-sdl" ]
+    }
+}
+```
+
+</details>
+
+<details>
+<summary>Example with all configuration</summary>
+
+```json
+{
+    "_comment": [
+        "Gateway information. Description and name are optional, the rest is not. Name should match the directory.",
+        "APIs have to be created in the same configuration. ",
+        "Name, api and location.name are mandatory. Location city, district and region are optional and are free form."
+    ],
+    "properties": {
+        "name": "local-debug",
+        "description": "Gateway for debugging on a local laptop",
+        "location" : {
+            "name": "laptop",
+            "city": "Megapolis",
+            "district": "Columbia",
+            "region": "us-east-2"
+        },
+        "apis": [ "datalab-sdl" ]
+    }
+}
+```
+
+</details>
+
+# Policy Fragments
+
+| Category | Path | File | Required / Optional | Description |
+| -------- | ---- | ---- | ------------------- | ----------- |
+| PolicyFragments | `<artifacts folder>/gateways/<fragment name>` | `policyFragmentInformation.json` | Required | Information about each individual policy fragment. |
+| PolicyFragments | `<artifacts folder>/gateways/<fragment name>` | `policy-fragement.xml` | Required | Policy Fragment body |
+
+For each Policy Fragment, a subfolder must be created as shown in the table above, where the subfolder name will be the name of the Fragment.
+
+## `policyFragmentInformation.json`
+
+<details>
+<summary>Example with minimum configuration</summary>
+
+Fragment name is deducted from folder name. The actual Policy Fragment content in in the .xml file:
+
+```json
+{}
+```
+
+</details>
+
+<details>
+<summary>Example with all configuration</summary>
+
+```json
+{
+    "_comment": "Name should match the directory.",
+    "properties": {
+        "description": "Select API backend from K8S deployed or local, based on named value",
+        "name": "select-backend-dt"
+    }
+}
+```
+
+</details>
+
+## `policy-fragement.xml`
+
+<details>
+<summary>Information about policy-fragement.xml</summary>
+
+Policy Fragment is a unit of policy reuse in APIM.
+
+Useful links:
+
+* [APIM documentation on policy fragments](https://learn.microsoft.com/en-us/azure/api-management/policy-fragments)
+* [API Management policy reference](https://learn.microsoft.com/en-us/azure/api-management/api-management-policies)
+* [API Management policy samples](https://learn.microsoft.com/en-us/azure/api-management/policies/)
+
+</details>
+
 # Certificates
 
 | Category | Path | File | Required / Optional | Description |
@@ -515,6 +619,7 @@ For each Named Value, a subfolder must be created as shown in the table above, w
 * If the value is a secret, use a reference to a Key Vault.
 * APIM's System Managed Identity must have `Get` access to secrets in Key Vault. No other permissions are required.
 * Display name may contain only letters, digits, periods, dash, and underscore.
+* Named values are global for all APIs in an APIM instances. Be careful about name conflicts
 
 </details>
 
